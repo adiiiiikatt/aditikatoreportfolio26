@@ -1319,24 +1319,22 @@ body {
 
 @media (max-width: 1000px) {
   .wkc {
-    position: relative;
-    top: auto;
-    margin-bottom: 20px;
+    position: sticky;
+    top: 18px;
+    margin-bottom: 22px;
   }
 
   .wkc-in {
     grid-template-columns: 1fr;
     height: auto;
     min-height: 0;
+    gap: 12px;
   }
 
   .wkc-img {
     order: -1;
-    aspect-ratio: 404 / 316;
-  }
-
-  .wkc-dim {
-    display: none;
+    aspect-ratio: 16 / 10;
+    max-height: 34svh;
   }
 }
 
@@ -1414,6 +1412,74 @@ body {
   .resume-summary-caption {
     padding-bottom: 16px;
     white-space: normal;
+  }
+
+  .wkc {
+    top: 14px;
+    margin-bottom: 18px;
+  }
+
+  .wkc-in {
+    padding: 10px;
+    border-radius: 12px;
+  }
+
+  .wkc-dim {
+    border-radius: 12px;
+  }
+
+  .wkc-img {
+    aspect-ratio: 16 / 10;
+    max-height: 30svh;
+  }
+
+  .wkc-tx {
+    padding: 10px 8px 8px;
+    gap: 12px;
+  }
+
+  .wkc-main h3 {
+    font-size: clamp(1.45rem, 6vw, 1.95rem);
+  }
+
+  .wkc-sub {
+    margin-top: 6px;
+    font-size: 0.7rem;
+  }
+
+  .wkc-desc {
+    margin-top: 10px;
+    font-size: 0.84rem;
+    line-height: 1.48;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .wkc-tags {
+    margin-top: 12px;
+    gap: 5px;
+  }
+
+  .wkc-tags li {
+    padding: 4px 9px;
+    font-size: 0.68rem;
+  }
+
+  .wkc-bot {
+    padding-top: 12px;
+    gap: 10px;
+  }
+
+  .wkc-meta b {
+    font-size: 1.35rem;
+  }
+
+  .wkc-btn {
+    min-height: 36px;
+    padding: 0 14px;
+    font-size: 0.74rem;
   }
 
   .category-filters {

@@ -319,10 +319,6 @@
       typeof window.matchMedia === "function"
         ? window.matchMedia("(prefers-reduced-motion: reduce)")
         : null;
-    const desktopQuery =
-      typeof window.matchMedia === "function"
-        ? window.matchMedia("(min-width: 1001px)")
-        : null;
 
     if (motionQuery?.matches) {
       cards.forEach((card) => card.classList.add("is-visible"));
@@ -340,7 +336,7 @@
             }
           });
         },
-        { threshold: 0.12, rootMargin: "0px 0px -30px 0px" },
+        { threshold: 0.08, rootMargin: "0px 0px -10px 0px" },
       );
 
       cards.forEach((card) => observer.observe(card));
@@ -352,10 +348,9 @@
 
     function updateStackTransforms() {
       rafPending = false;
-      const isDesktop = desktopQuery ? desktopQuery.matches : window.innerWidth > 1000;
       const reduced = motionQuery ? motionQuery.matches : false;
 
-      if (!isDesktop || reduced) {
+      if (reduced) {
         cards.forEach((card) => {
           const inner = card.querySelector(".wkc-in");
           const dim = card.querySelector(".wkc-dim");
@@ -366,7 +361,7 @@
       }
 
       const vh = window.innerHeight || 900;
-      const stickyTop = 86;
+      const stickyTop = parseFloat(window.getComputedStyle(cards[0]).top) || 18;
       const travel = Math.max(1, vh - stickyTop);
 
       for (let i = 0; i < cards.length; i += 1) {
