@@ -47,6 +47,8 @@ body {
 
 .portfolio-page {
   min-height: 100vh;
+  max-width: 100%;
+  overflow-x: clip;
   background: var(--background);
   color: var(--foreground);
 }
@@ -1353,7 +1355,16 @@ body {
 
 @media (max-width: 767px) {
   .portfolio-container {
-    width: calc(100% - 36px);
+    width: calc(100% - 32px);
+    max-width: 100%;
+  }
+
+  .hero-section,
+  .selected-work-section,
+  .about-section,
+  .resume-section,
+  .contact-section {
+    max-width: 100%;
   }
 
   .site-header {
