@@ -126,10 +126,10 @@ body {
   transform: translate(2px, -2px);
 }
 
-/* 01 — HERO (1 Framed Portrait + Multilingual Rotating Display Heading) */
+/* 01 — HERO (Cutout Portrait + Multilingual Rotating Display Heading) */
 .hero-section {
-  padding-top: 32px;
-  padding-bottom: 42px;
+  padding-top: 28px;
+  padding-bottom: 36px;
 }
 
 .hero-kicker-row {
@@ -137,8 +137,8 @@ body {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 14px 24px;
-  margin-bottom: 18px;
+  gap: 12px 24px;
+  margin-bottom: 14px;
 }
 
 .intro-kicker,
@@ -199,13 +199,14 @@ body {
 
 .hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(360px, 0.95fr);
-  gap: 36px;
-  align-items: center;
+  grid-template-columns: minmax(0, 1.12fr) minmax(300px, 0.88fr);
+  gap: 24px;
+  align-items: end;
 }
 
 .hero-content {
   min-width: 0;
+  padding-bottom: 28px;
 }
 
 .hero-title {
@@ -355,43 +356,45 @@ body {
   color: var(--primary);
 }
 
-/* Single Hero Portrait */
-.hero-portrait {
-  margin: 0;
+/* Single Hero Cutout Portrait (grounded cleanly above the footer hairline) */
+.hero-cutout-wrap {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
   justify-self: stretch;
-  width: 100%;
-  max-width: 100%;
+  padding-top: 8px;
 }
 
-.hero-portrait__frame {
-  overflow: hidden;
-  aspect-ratio: 4 / 3;
-  border-radius: 6px;
-  background: var(--muted);
-  border: 1px solid var(--border);
-  box-shadow: 0 20px 44px -26px rgba(23, 23, 23, 0.25);
+.hero-cutout-wrap::before {
+  content: "";
+  position: absolute;
+  bottom: 4%;
+  left: 50%;
+  width: min(82%, 380px);
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(244, 123, 53, 0.16) 0%, rgba(244, 123, 53, 0.04) 52%, transparent 74%);
+  pointer-events: none;
+  z-index: 0;
 }
 
-.hero-portrait__frame img {
+.hero-cutout-img {
+  position: relative;
+  z-index: 1;
   display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 52% 40%;
+  width: auto;
+  max-width: 100%;
+  height: clamp(380px, 55vh, 530px);
+  object-fit: contain;
+  object-position: 50% 100%;
+  filter: drop-shadow(0 20px 34px rgba(23, 23, 23, 0.14));
   transition: transform 600ms var(--ease-out-expo);
 }
 
-.hero-portrait:hover .hero-portrait__frame img {
-  transform: scale(1.03);
-}
-
-.hero-portrait__caption {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  margin-top: 10px;
-  font-size: 0.72rem;
-  color: var(--muted-foreground);
+.hero-cutout-wrap:hover .hero-cutout-img {
+  transform: translateY(-4px) scale(1.015);
 }
 
 .hero-footer-bar {
@@ -399,7 +402,7 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  margin-top: 34px;
+  margin-top: 0;
   padding-top: 16px;
   border-top: 1px solid var(--border);
 }
@@ -1354,7 +1357,10 @@ body {
   }
 
   .site-header {
-    min-height: 70px;
+    min-height: 64px;
+    flex-wrap: wrap;
+    gap: 10px 16px;
+    padding-block: 12px;
   }
 
   .header-cta {
@@ -1374,33 +1380,50 @@ body {
   }
 
   .site-nav {
-    gap: 14px;
+    gap: 12px;
+    flex-wrap: wrap;
   }
 
   .site-nav a {
-    font-size: 0.78rem;
+    font-size: 0.74rem;
   }
 
   .hero-section {
-    padding-top: 38px;
-    padding-bottom: 52px;
+    padding-top: 24px;
+    padding-bottom: 34px;
+  }
+
+  .intro-kicker {
+    font-size: 0.68rem;
+    gap: 6px;
+    max-width: 100%;
   }
 
   .hero-grid {
-    grid-template-columns: 1fr;
-    gap: 32px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
   }
 
-  .hero-portrait {
-    justify-self: stretch;
+  .hero-content {
+    min-width: 0;
     max-width: 100%;
+    padding-bottom: 8px;
+  }
+
+  .hero-statement {
+    font-size: clamp(1.25rem, 4.8vw, 1.55rem);
+    max-width: 100%;
+  }
+
+  .hero-cutout-img {
+    height: clamp(270px, 44vh, 350px);
   }
 
   .hero-footer-bar {
     flex-direction: column;
     align-items: flex-start;
-    gap: 18px;
-    margin-top: 38px;
+    gap: 16px;
+    margin-top: 0;
   }
 
   .intro-focus {
