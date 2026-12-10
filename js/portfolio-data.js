@@ -36,11 +36,13 @@ window.PORTFOLIO_DATA = {
     { lang: "한국어", code: "KO", first: "아디티", last: "카토레", isLatin: false },
   ],
 
-  // Single cutout portrait displayed on the right side of the Hero section
+  // Single full portrait displayed on the right side of the Hero section
   heroPortrait: {
-    src: "assets/photos/aditi-hero-cutout.png",
-    alt: "Aditi Katore cutout portrait in colorful projection light",
-    objectPosition: "50% 100%",
+    src: "assets/photos/aditi-hero-projection.jpg",
+    alt: "Aditi Katore smiling in front of colorful light projection art",
+    objectPosition: "52% 40%",
+    captionLeft: "Aditi Katore",
+    captionRight: "Pune, India",
   },
 
   about: {
