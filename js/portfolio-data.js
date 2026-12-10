@@ -38,9 +38,9 @@ window.PORTFOLIO_DATA = {
 
   // Single portrait displayed in the Hero section
   heroPortrait: {
-    src: "assets/photos/aditi-hero-tree.jpg",
-    alt: "Aditi Katore smiling in front of a festive tree",
-    objectPosition: "50% 35%",
+    src: "assets/photos/aditi-hero-projection.jpg",
+    alt: "Aditi Katore smiling in front of colorful light projection art",
+    objectPosition: "52% 40%",
     captionLeft: "Aditi Katore",
     captionRight: "Pune, India",
   },
