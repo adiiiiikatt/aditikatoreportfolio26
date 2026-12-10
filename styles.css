@@ -899,6 +899,10 @@ body {
   letter-spacing: 0.04em;
 }
 
+.hint-touch {
+  display: none;
+}
+
 .about-grid {
   display: grid;
   grid-template-columns: minmax(0, 6fr) minmax(0, 4fr);
@@ -1347,10 +1351,20 @@ body {
     min-height: 70px;
   }
 
-  .header-cta,
-  .about-interaction-hint,
-  .about-photo-trail {
+  .header-cta {
     display: none;
+  }
+
+  .hint-desktop {
+    display: none;
+  }
+
+  .hint-touch {
+    display: inline;
+  }
+
+  .about-trail-card {
+    width: clamp(125px, 34vw, 175px);
   }
 
   .site-nav {
@@ -1528,9 +1542,12 @@ body {
 }
 
 @media (hover: none), (pointer: coarse) {
-  .about-photo-trail,
-  .about-interaction-hint {
+  .hint-desktop {
     display: none;
+  }
+
+  .hint-touch {
+    display: inline;
   }
 }
 

@@ -425,13 +425,13 @@
     const trailLayer = document.getElementById("about-photo-trail");
     const photos = data.about?.photos || [];
     if (!aboutSection || !trailLayer || photos.length === 0) return;
-    if (typeof window.matchMedia !== "function") return;
 
-    const pointerQuery = window.matchMedia("(hover: hover) and (pointer: fine)");
-    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const widthQuery = window.matchMedia("(min-width: 768px)");
+    const motionQuery =
+      typeof window.matchMedia === "function"
+        ? window.matchMedia("(prefers-reduced-motion: reduce)")
+        : null;
 
-    const canRun = () => pointerQuery.matches && widthQuery.matches && !motionQuery.matches;
+    const canRun = () => !(motionQuery && motionQuery.matches);
 
     let cleanupCurrent = null;
 
@@ -445,9 +445,9 @@
         const img = document.createElement("img");
         img.src = photo.src;
         img.alt = "";
-        img.loading = "eager";
+        img.loading = "lazy";
         img.decoding = "async";
-        img.style.objectPosition = photo.objectPosition || "50% 30%";
+        img.style.objectPosition = photo.objectPosition || "50% 35%";
 
         card.appendChild(img);
         trailLayer.appendChild(card);
@@ -457,26 +457,18 @@
       let spawnCounter = 0;
       let lastX = -9999;
       let lastY = -9999;
-      const SPAWN_DISTANCE_PX = 105;
+      let touchDownX = 0;
+      let touchDownY = 0;
+      let touchTracking = false;
+      const SPAWN_DISTANCE_PX = 100;
 
-      function onPointerMove(event) {
-        const rect = aboutSection.getBoundingClientRect();
-        const localX = event.clientX - rect.left;
-        const localY = event.clientY - rect.top;
-
-        if (Math.hypot(localX - lastX, localY - lastY) < SPAWN_DISTANCE_PX) {
-          return;
-        }
-
-        lastX = localX;
-        lastY = localY;
-
+      function spawnPhotoAt(localX, localY) {
         const item = pool[spawnCounter % pool.length];
         spawnCounter += 1;
 
         const el = item.el;
-        const w = el.offsetWidth || 200;
-        const h = el.offsetHeight || 250;
+        const w = el.offsetWidth || 180;
+        const h = el.offsetHeight || 225;
         const x = localX - w / 2;
         const y = localY - h / 2;
         const angle = (Math.random() * 16 - 8).toFixed(2);
@@ -525,16 +517,62 @@
         }
       }
 
+      function onPointerMove(event) {
+        if (event.pointerType === "touch") return;
+        const rect = aboutSection.getBoundingClientRect();
+        const localX = event.clientX - rect.left;
+        const localY = event.clientY - rect.top;
+
+        if (Math.hypot(localX - lastX, localY - lastY) < SPAWN_DISTANCE_PX) {
+          return;
+        }
+
+        lastX = localX;
+        lastY = localY;
+        spawnPhotoAt(localX, localY);
+      }
+
+      function onPointerDown(event) {
+        if (event.pointerType !== "touch") return;
+        touchDownX = event.clientX;
+        touchDownY = event.clientY;
+        touchTracking = true;
+      }
+
+      function onPointerUp(event) {
+        if (!touchTracking || event.pointerType !== "touch") return;
+        touchTracking = false;
+
+        if (Math.hypot(event.clientX - touchDownX, event.clientY - touchDownY) > 14) {
+          return;
+        }
+
+        const target = event.target;
+        if (target && typeof target.closest === "function" && target.closest("a, button")) {
+          return;
+        }
+
+        const rect = aboutSection.getBoundingClientRect();
+        const localX = event.clientX - rect.left;
+        const localY = event.clientY - rect.top;
+        spawnPhotoAt(localX, localY);
+      }
+
       function onPointerLeave() {
         lastX = -9999;
         lastY = -9999;
+        touchTracking = false;
       }
 
       aboutSection.addEventListener("pointermove", onPointerMove, { passive: true });
+      aboutSection.addEventListener("pointerdown", onPointerDown, { passive: true });
+      aboutSection.addEventListener("pointerup", onPointerUp, { passive: true });
       aboutSection.addEventListener("pointerleave", onPointerLeave, { passive: true });
 
       return () => {
         aboutSection.removeEventListener("pointermove", onPointerMove);
+        aboutSection.removeEventListener("pointerdown", onPointerDown);
+        aboutSection.removeEventListener("pointerup", onPointerUp);
         aboutSection.removeEventListener("pointerleave", onPointerLeave);
         pool.forEach((item) => {
           if (item.anim) item.anim.cancel();
@@ -554,9 +592,9 @@
     }
 
     sync();
-    pointerQuery.addEventListener("change", sync);
-    motionQuery.addEventListener("change", sync);
-    widthQuery.addEventListener("change", sync);
+    if (motionQuery) {
+      motionQuery.addEventListener("change", sync);
+    }
   }
 
   /**
