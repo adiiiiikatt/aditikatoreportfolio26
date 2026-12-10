@@ -23,10 +23,14 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 5.5rem;
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 body {
   margin: 0;
+  width: 100%;
+  max-width: 100%;
   overflow-x: clip;
   font-family: var(--font-body);
   background-color: var(--background);
@@ -1340,10 +1344,19 @@ body {
   }
 
   .wkc-in {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     height: auto;
     min-height: 0;
     gap: 12px;
+  }
+
+  .wkc-tx,
+  .wkc-main,
+  .cv-card,
+  .cv-list,
+  .cv-row,
+  .cv-entry {
+    min-width: 0;
   }
 
   .wkc-img {
@@ -1553,7 +1566,7 @@ body {
   }
 
   .about-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 36px;
   }
 
@@ -1567,16 +1580,16 @@ body {
   }
 
   .cv-row {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 10px;
   }
 
   .cv-entry {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .contact-main {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 32px;
   }
 }
